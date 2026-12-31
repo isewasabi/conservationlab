@@ -21,9 +21,16 @@ const allProjects = (await getCollection('projects'))
     <div class="projects-grid">
       {allProjects.map(project => (
         <a href={`/projects/${project.id}`} class="project-card">
-          {project.data.mapEmbed && (
-            <div class="card-preview" aria-hidden="true">
-              <svg width="100%" height="100%" viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+          <div class="card-preview">
+            {project.data.thumbnail ? (
+              <img
+                src={project.data.thumbnail}
+                alt={project.data.title}
+                class="card-thumb"
+                loading="lazy"
+              />
+            ) : (
+              <svg width="100%" height="100%" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <rect width="100%" height="100%" fill="#0d1a10"/>
                 <defs>
                   <pattern id={`grid-${project.id}`} width="30" height="30" patternUnits="userSpaceOnUse">
@@ -31,19 +38,19 @@ const allProjects = (await getCollection('projects'))
                   </pattern>
                 </defs>
                 <rect width="100%" height="100%" fill={`url(#grid-${project.id})`}/>
-                <ellipse cx="300" cy="100" rx="180" ry="80" fill="none" stroke="rgba(95,204,127,0.1)" stroke-width="1"/>
-                <ellipse cx="300" cy="100" rx="110" ry="50" fill="none" stroke="rgba(95,204,127,0.14)" stroke-width="1"/>
-                <circle cx="300" cy="100" r="4" fill="#5fcc7f" opacity="0.7"/>
+                <ellipse cx="300" cy="110" rx="180" ry="80" fill="none" stroke="rgba(95,204,127,0.1)" stroke-width="1"/>
+                <ellipse cx="300" cy="110" rx="110" ry="50" fill="none" stroke="rgba(95,204,127,0.14)" stroke-width="1"/>
+                <circle cx="300" cy="110" r="4" fill="#5fcc7f" opacity="0.7"/>
               </svg>
-              <div class="card-preview-label">
-                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                  <circle cx="6" cy="6" r="5" stroke="#5fcc7f" stroke-width="1"/>
-                  <circle cx="6" cy="6" r="2" fill="#5fcc7f"/>
-                </svg>
-                Interactive Map
-              </div>
+            )}
+            <div class="card-preview-label">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <circle cx="6" cy="6" r="5" stroke="#5fcc7f" stroke-width="1"/>
+                <circle cx="6" cy="6" r="2" fill="#5fcc7f"/>
+              </svg>
+              Interactive Map
             </div>
-          )}
+          </div>
           <div class="card-body">
             <div class="card-tags">
               {project.data.tags.slice(0, 3).map(t => <span class="tag">{t}</span>)}
@@ -63,26 +70,9 @@ const allProjects = (await getCollection('projects'))
 
 <style>
   .main { max-width: 1100px; margin: 0 auto; padding: 72px 48px 80px; }
-
-  .page-header {
-    margin-bottom: 56px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid var(--border);
-  }
-  .page-eyebrow {
-    margin: 0 0 12px;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    color: var(--green);
-    text-transform: uppercase;
-  }
-  .page-title {
-    margin: 0 0 16px;
-    font-size: 36px;
-    font-weight: 300;
-    letter-spacing: -0.02em;
-  }
+  .page-header { margin-bottom: 56px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+  .page-eyebrow { margin: 0 0 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; color: var(--green); text-transform: uppercase; }
+  .page-title { margin: 0 0 16px; font-size: 36px; font-weight: 300; letter-spacing: -0.02em; }
   .page-desc { margin: 0; font-size: 16px; color: var(--text-muted); }
 
   .projects-grid {
@@ -99,12 +89,27 @@ const allProjects = (await getCollection('projects'))
     transition: background 0.2s;
   }
   .project-card:hover { background: #161e14; }
+  .project-card:hover .card-title { color: var(--green); }
 
   .card-preview {
     position: relative;
-    height: 180px;
+    height: 220px;
     overflow: hidden;
+    background: #0d1a10;
   }
+  .card-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+    filter: brightness(0.75) saturate(0.9);
+  }
+  .project-card:hover .card-thumb {
+    transform: scale(1.03);
+    filter: brightness(0.85) saturate(1);
+  }
+
   .card-preview-label {
     position: absolute;
     bottom: 12px;
@@ -117,19 +122,16 @@ const allProjects = (await getCollection('projects'))
     letter-spacing: 0.08em;
     color: #5fcc7f;
     text-transform: uppercase;
+    background: rgba(10, 15, 13, 0.75);
+    padding: 4px 10px;
+    backdrop-filter: blur(4px);
   }
 
   .card-body { padding: 24px 28px 28px; }
   .card-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-  .tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: var(--green);
-    text-transform: uppercase;
-  }
+  .tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--green); text-transform: uppercase; }
   .tag + .tag::before { content: '·'; margin-right: 8px; opacity: 0.4; }
-  .card-title { margin: 0 0 10px; font-size: 18px; font-weight: 400; color: var(--text); line-height: 1.3; }
+  .card-title { margin: 0 0 10px; font-size: 18px; font-weight: 400; color: var(--text); line-height: 1.3; transition: color 0.15s; }
   .card-desc { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
 
   .footer { padding: 28px 48px; border-top: 1px solid var(--border); }

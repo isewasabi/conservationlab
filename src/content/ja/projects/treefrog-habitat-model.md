@@ -4,6 +4,7 @@ description: "5つの環境変数を用いたルールベースの生息地モ�
 pubDate: 2026-12-31
 tags: ["両生類", "生息地モデル", "GAP分析", "保全計画", "CARTO"]
 featured: true
+thumbnail: "/thumbnails/treefrog.png"
 mapEmbed: "https://isewasabi.carto.com/builder/7f9ba1ad-8011-4538-8980-59e4fe08e500/embed"
 githubUrl: ""
 stacUrl: ""

@@ -25,6 +25,7 @@ const projectSchema = z.object({
   pubDate: z.coerce.date(),
   tags: z.array(z.string()).default([]),
   featured: z.boolean().default(false),
+  thumbnail: z.string().optional(), // /thumbnails/xxx.png
   mapEmbed: z.string().optional(),
   githubUrl: z.string().optional(),
   stacUrl: z.string().optional(),

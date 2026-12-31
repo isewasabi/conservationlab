@@ -4,6 +4,7 @@ description: "環境省による第3回自然環境保全基礎調査（昭和61
 pubDate: 2026-12-31
 tags: ["環境省", "自然景観", "国土数値情報", "CARTO"]
 featured: true
+thumbnail: "/thumbnails/natural-landscape.png"
 mapEmbed: "https://isewasabi.carto.com/builder/7b5ba5e5-bf70-4486-9959-4323af25dd6e/embed"
 githubUrl: ""
 stacUrl: ""

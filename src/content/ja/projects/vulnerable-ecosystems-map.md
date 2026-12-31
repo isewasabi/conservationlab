@@ -4,6 +4,7 @@ description: "生物多様性評価の地図化開発の一環として作成さ
 pubDate: 2026-12-31
 tags: ["生物多様性", "生態系", "環境省", "CARTO", "BIODIC"]
 featured: true
+thumbnail: "/thumbnails/vulnerable-ecosystems.png"
 mapEmbed: "https://isewasabi.carto.com/builder/38f8c1fc-be20-11e4-a95c-0e853d047bba/embed"
 githubUrl: ""
 stacUrl: ""
