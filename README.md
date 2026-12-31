@@ -1,46 +1,53 @@
-# Astro Starter Kit: Basics
+# Conservation Laboratory
 
-```sh
-npm create astro@latest -- --template basics
+**conservationlab.jp** — A personal lab exploring biodiversity conservation through geospatial data, interactive maps, and open spatial standards.
+
+## About
+
+This site documents my ongoing work at the intersection of conservation science and geospatial technology — including historical research on species habitat models, cloud-native geospatial data catalogs, and interactive maps built on open standards.
+
+Built with [Astro](https://astro.build) and deployed on [Cloudflare Pages](https://pages.cloudflare.com).
+
+## Stack
+
+- **Framework**: Astro 7 (static output)
+- **Hosting**: Cloudflare Pages
+- **Content**: Markdown via Astro Content Collections
+- **Maps**: CARTO (embedded), MapLibre GL JS (planned)
+- **i18n**: Japanese (default) / English (`/en/`)
+
+## Structure
+
+```
+src/
+├── content/
+│   ├── ja/
+│   │   ├── notes/       # Blog posts and paper reviews (Japanese)
+│   │   └── projects/    # Map and data projects (Japanese)
+│   └── en/
+│       ├── notes/       # Blog posts and paper reviews (English)
+│       └── projects/    # Map and data projects (English)
+├── pages/
+│   ├── index.astro      # Home (Japanese)
+│   ├── notes/           # Notes listing and detail pages
+│   ├── projects/        # Project listing and detail pages
+│   └── en/              # English equivalents
+├── components/
+│   └── Nav.astro        # Navigation with language switcher
+└── layouts/
+    └── Layout.astro     # Base HTML layout
+public/
+└── thumbnails/          # Project card thumbnail images
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Development
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```bash
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # Build to ./dist
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## License
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Content © Hajime Ise. Code MIT.
