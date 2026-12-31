@@ -1,23 +1,69 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Conservation Laboratory',
+  description = 'A personal lab exploring biodiversity conservation through geospatial data, interactive maps, and open spatial standards.',
+} = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title === 'Conservation Laboratory' ? title : `${title} — Conservation Laboratory`}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+<style is:global>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background: #0a0f0d;
+    color: #e8ede9;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: #5fcc7f;
+    text-decoration: none;
+  }
+  a:hover {
+    color: #8eeaa8;
+  }
+
+  :root {
+    --green: #5fcc7f;
+    --green-dim: #3a8a52;
+    --green-faint: rgba(95, 204, 127, 0.08);
+    --bg: #0a0f0d;
+    --bg-card: #111810;
+    --text: #e8ede9;
+    --text-muted: #7a9a82;
+    --text-dim: #4a6a52;
+    --border: rgba(255, 255, 255, 0.06);
+    --mono: 'Space Mono', monospace;
+  }
 </style>

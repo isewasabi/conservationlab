@@ -1,0 +1,97 @@
+---
+const navItems = [
+  { label: 'Projects', href: '/projects' },
+  { label: 'Maps', href: '/maps' },
+  { label: 'Notes', href: '/notes' },
+  { label: 'About', href: '/about' },
+];
+
+const { pathname } = Astro.url;
+---
+
+<nav class="nav">
+  <a href="/" class="nav-logo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" stroke="var(--green)" stroke-width="1.5"/>
+      <path d="M2 12 Q6 8 12 12 Q18 16 22 12" stroke="var(--green)" stroke-width="1.5" fill="none"/>
+      <path d="M12 2 Q8 6 12 12 Q16 18 12 22" stroke="var(--green)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span class="nav-title">CONSERVATION LABORATORY</span>
+  </a>
+
+  <div class="nav-links">
+    {navItems.map(item => (
+      <a
+        href={item.href}
+        class:list={['nav-link', { active: pathname.startsWith(item.href) }]}
+      >
+        {item.label}
+      </a>
+    ))}
+  </div>
+</nav>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(10, 15, 13, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-title {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .nav-link {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--green);
+  }
+
+  @media (max-width: 640px) {
+    .nav {
+      padding: 0 20px;
+    }
+    .nav-title {
+      font-size: 11px;
+    }
+    .nav-links {
+      gap: 16px;
+    }
+    .nav-link {
+      font-size: 11px;
+    }
+  }
+</style>

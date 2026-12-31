@@ -1,0 +1,288 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  return notes.map(note => ({
+    params: { id: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const { title, description, pubDate, tags, paper } = note.data;
+---
+
+<Layout title={title} description={description}>
+  <Nav />
+
+  <article class="article">
+
+    <!-- HEADER -->
+    <header class="article-header">
+      <div class="article-meta">
+        <time class="meta-date" datetime={pubDate.toISOString()}>
+          {pubDate.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' })}
+        </time>
+        <div class="meta-tags">
+          {tags.map(t => <span class="tag">{t}</span>)}
+        </div>
+      </div>
+      <h1 class="article-title">{title}</h1>
+      <p class="article-desc">{description}</p>
+
+      {paper && (
+        <div class="paper-card">
+          <div class="paper-card-label">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 2h7l3 3v9H3V2z" stroke="var(--green)" stroke-width="1.2" fill="none"/>
+              <path d="M10 2v3h3" stroke="var(--green)" stroke-width="1.2"/>
+              <path d="M6 8h4M6 11h4" stroke="var(--green)" stroke-width="1.2"/>
+            </svg>
+            <span>論文情報</span>
+          </div>
+          <p class="paper-title">{paper.title}</p>
+          <p class="paper-authors">{paper.authors}</p>
+          <div class="paper-row">
+            {paper.journal && <span class="paper-journal">{paper.journal}</span>}
+            {paper.year && <span class="paper-year">{paper.year}</span>}
+          </div>
+          {paper.doi && (
+            <a
+              href={paper.url ?? `https://doi.org/${paper.doi}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="paper-doi"
+            >
+              DOI: {paper.doi} ↗
+            </a>
+          )}
+        </div>
+      )}
+    </header>
+
+    <!-- BODY -->
+    <div class="prose">
+      <Content />
+    </div>
+
+    <!-- BACK -->
+    <div class="article-footer">
+      <a href="/notes" class="back-link">← Notes一覧に戻る</a>
+    </div>
+
+  </article>
+</Layout>
+
+<style>
+  .article {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 72px 48px 100px;
+  }
+
+  /* HEADER */
+  .article-header {
+    margin-bottom: 56px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .meta-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+  .meta-tags {
+    display: flex;
+    gap: 12px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--green);
+    text-transform: uppercase;
+  }
+
+  .article-title {
+    margin: 0 0 16px;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .article-desc {
+    margin: 0 0 28px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  /* PAPER CARD */
+  .paper-card {
+    background: rgba(95, 204, 127, 0.04);
+    border: 1px solid rgba(95, 204, 127, 0.15);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .paper-card-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .paper-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+    font-style: italic;
+  }
+  .paper-authors {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .paper-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .paper-journal {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--green);
+  }
+  .paper-year {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .paper-doi {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    text-decoration: none;
+    margin-top: 4px;
+  }
+  .paper-doi:hover {
+    color: var(--green);
+  }
+
+  /* PROSE */
+  .prose {
+    color: #c8d8ca;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .prose :global(h2) {
+    margin: 48px 0 16px;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .prose :global(h3) {
+    margin: 32px 0 12px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .prose :global(p) {
+    margin: 0 0 20px;
+  }
+  .prose :global(a) {
+    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose :global(a:hover) {
+    color: #8eeaa8;
+  }
+  .prose :global(ul), .prose :global(ol) {
+    margin: 0 0 20px;
+    padding-left: 24px;
+  }
+  .prose :global(li) {
+    margin-bottom: 6px;
+  }
+  .prose :global(code) {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: rgba(95, 204, 127, 0.07);
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: #a0d8b0;
+  }
+  .prose :global(pre) {
+    background: #0d1a10;
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    overflow-x: auto;
+    margin: 0 0 24px;
+  }
+  .prose :global(pre code) {
+    background: none;
+    padding: 0;
+    font-size: 13px;
+    color: #8eeaa8;
+  }
+  .prose :global(blockquote) {
+    margin: 0 0 24px;
+    padding: 0 0 0 20px;
+    border-left: 2px solid rgba(95, 204, 127, 0.3);
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .prose :global(hr) {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+  .prose :global(strong) {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* FOOTER */
+  .article-footer {
+    margin-top: 72px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .back-link {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+  .back-link:hover {
+    color: var(--green);
+  }
+
+  @media (max-width: 640px) {
+    .article { padding: 48px 20px 80px; }
+    .article-meta { flex-wrap: wrap; }
+  }
+</style>
