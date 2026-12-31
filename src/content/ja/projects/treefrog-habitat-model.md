@@ -25,7 +25,7 @@ draft: false
 ## 論文情報
 
 - **タイトル**: Habitat evaluation of the tree frog and its application for conservation planning in Japan
-- **著者**: 伊勢紀（京都大学大学院地球環境学舎）・光橋翠（兵庫県立人と自然の博物館）
+- **著者**: 伊勢紀（京都大学大学院地球環境学舎）・三橋弘宗（兵庫県立人と自然の博物館）
 - **掲載誌**: 応用生態工学（Ecology and Civil Engineering）
 - **巻号**: Vol. 8, No. 2, pp. 221–232
 - **発行**: 2006年1月30日

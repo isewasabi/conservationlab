@@ -1,16 +1,37 @@
 ---
-const navItems = [
-  { label: 'Projects', href: '/projects' },
-  { label: 'Maps', href: '/maps' },
-  { label: 'Notes', href: '/notes' },
-  { label: 'About', href: '/about' },
-];
+interface Props {
+  lang?: 'ja' | 'en';
+}
 
+const { lang = 'ja' } = Astro.props;
+
+const navItems = {
+  ja: [
+    { label: 'Projects', href: lang === 'en' ? '/en/projects' : '/projects' },
+    { label: 'Maps',     href: lang === 'en' ? '/en/maps'     : '/maps' },
+    { label: 'Notes',    href: lang === 'en' ? '/en/notes'    : '/notes' },
+    { label: 'About',    href: lang === 'en' ? '/en/about'    : '/about' },
+  ],
+  en: [
+    { label: 'Projects', href: '/en/projects' },
+    { label: 'Maps',     href: '/en/maps' },
+    { label: 'Notes',    href: '/en/notes' },
+    { label: 'About',    href: '/en/about' },
+  ],
+};
+
+const items = navItems[lang];
 const { pathname } = Astro.url;
+
+// 言語切り替えURL
+const isEn = pathname.startsWith('/en');
+const switchTo = isEn
+  ? { label: 'JP', href: pathname.replace(/^\/en/, '') || '/' }
+  : { label: 'EN', href: '/en' + (pathname === '/' ? '' : pathname) };
 ---
 
 <nav class="nav">
-  <a href="/" class="nav-logo">
+  <a href={lang === 'en' ? '/en' : '/'} class="nav-logo">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="12" r="10" stroke="var(--green)" stroke-width="1.5"/>
       <path d="M2 12 Q6 8 12 12 Q18 16 22 12" stroke="var(--green)" stroke-width="1.5" fill="none"/>
@@ -19,15 +40,24 @@ const { pathname } = Astro.url;
     <span class="nav-title">CONSERVATION LABORATORY</span>
   </a>
 
-  <div class="nav-links">
-    {navItems.map(item => (
-      <a
-        href={item.href}
-        class:list={['nav-link', { active: pathname.startsWith(item.href) }]}
-      >
-        {item.label}
-      </a>
-    ))}
+  <div class="nav-right">
+    <div class="nav-links">
+      {items.map(item => (
+        <a
+          href={item.href}
+          class:list={['nav-link', { active: pathname.startsWith(item.href) && item.href !== '/' && item.href !== '/en' }]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+
+    <!-- 言語切り替え -->
+    <a href={switchTo.href} class="lang-switch" aria-label={`Switch to ${switchTo.label}`}>
+      <span class="lang-current">{lang.toUpperCase()}</span>
+      <span class="lang-sep">/</span>
+      <span class="lang-other">{switchTo.label}</span>
+    </a>
   </div>
 </nav>
 
@@ -53,7 +83,6 @@ const { pathname } = Astro.url;
     gap: 10px;
     text-decoration: none;
   }
-
   .nav-title {
     font-family: var(--mono);
     font-size: 13px;
@@ -61,12 +90,17 @@ const { pathname } = Astro.url;
     color: var(--text);
   }
 
-  .nav-links {
+  .nav-right {
     display: flex;
-    gap: 32px;
     align-items: center;
+    gap: 32px;
   }
 
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
   .nav-link {
     font-size: 12px;
     letter-spacing: 0.08em;
@@ -80,18 +114,37 @@ const { pathname } = Astro.url;
     color: var(--green);
   }
 
-  @media (max-width: 640px) {
-    .nav {
-      padding: 0 20px;
-    }
-    .nav-title {
-      font-size: 11px;
-    }
-    .nav-links {
-      gap: 16px;
-    }
-    .nav-link {
-      font-size: 11px;
-    }
+  /* 言語切り替え */
+  .lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 4px 10px;
+    transition: border-color 0.15s;
+  }
+  .lang-switch:hover {
+    border-color: var(--green);
+  }
+  .lang-current {
+    color: var(--green);
+    font-weight: 700;
+  }
+  .lang-sep {
+    color: var(--text-dim);
+  }
+  .lang-other {
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 700px) {
+    .nav { padding: 0 20px; }
+    .nav-title { display: none; }
+    .nav-links { gap: 16px; }
+    .nav-link { font-size: 11px; }
   }
 </style>
